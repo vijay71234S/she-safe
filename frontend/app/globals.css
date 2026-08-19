@@ -1,0 +1,87 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 270 50% 5%;
+  --foreground: 270 20% 98%;
+  --card: 270 45% 8%;
+  --card-foreground: 270 20% 98%;
+  --radius: 0.75rem;
+}
+
+body {
+  background-color: #0d0614;
+  color: #f3e8ff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Glassmorphic Card */
+.glass-panel {
+  background: rgba(26, 12, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(38, 16, 64, 0.8);
+  border-color: rgba(217, 70, 239, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(192, 38, 211, 0.25);
+}
+
+/* SOS Glow Animation */
+@keyframes sosPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 25px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.sos-button-glow {
+  animation: sosPulse 2s infinite;
+}
+
+/* Leaflet Map overrides for dark theme */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #0d0614 !important;
+  border-radius: 0.75rem;
+}
+.leaflet-popup-content-wrapper {
+  background: #1a0c2a !important;
+  color: #f3e8ff !important;
+  border: 1px solid #7e22ce !important;
+  border-radius: 0.5rem !important;
+}
+.leaflet-popup-tip {
+  background: #1a0c2a !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0614;
+}
+::-webkit-scrollbar-thumb {
+  background: #4c1d95;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7e22ce;
+}
